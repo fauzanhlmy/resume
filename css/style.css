@@ -683,6 +683,12 @@ h2 {
 }
 .row-links a:hover { background: var(--accent); }
 
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
 /* Contact: inverted ink block, the one place the page flips */
 .contact {
   margin-top: 56px;
