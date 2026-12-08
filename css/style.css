@@ -1,17 +1,22 @@
 /* Spec-sheet CV. Paper, ink, one accent. Mobile-first.
-   Contrast (checked with contrast-check.py):
-   ink #111111 on paper #F2EFE8 16.44, muted #4A463F on paper 8.17,
-   accent-text #B33A00 on paper 5.19, paper on ink 16.44,
-   accent #FF4F00 on ink 5.73, ink on accent 5.73, #BDB8AC on ink 9.55.
-   Raw accent on paper is 2.87, so it is never used for text. */
+   Palette: cool paper + cobalt. Contrast (checked with contrast-check.py):
+   ink #0B1A33 on paper #EDF1F7 15.31, muted #3E4A5E on paper 7.90,
+   accent #2340FF on paper 5.70 (usable for text), paper on accent 5.70,
+   paper on ink 15.31, accent-on-ink #7F96FF on ink 6.37, #B8C4DB on ink 9.88.
+   Raw accent on ink is 2.69, so on the ink block only accent-on-ink is used.
+   Ink on accent is 2.69, so hover fills on accent take paper text. */
 
 :root {
-  --paper: #F2EFE8;
-  --ink: #111111;
-  --accent: #FF4F00;
-  --accent-text: #B33A00;
-  --muted: #4A463F;
-  --muted-on-ink: #BDB8AC;
+  --paper: #EDF1F7;
+  --ink: #0B1A33;
+  --accent: #2340FF;
+  --accent-text: #2340FF;
+  --accent-on-ink: #7F96FF;
+  --muted: #3E4A5E;
+  --muted-on-ink: #B8C4DB;
+  --band: #E2E9F4;
+  --arch: #D8E1F0;
+  --row-hover: #E3E9F3;
   --display: "Archivo", "Arial Narrow", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Consolas, "Courier New", monospace;
   --gutter: clamp(16px, 4vw, 32px);
@@ -34,7 +39,7 @@ body {
   margin: 0;
   background-color: var(--paper);
   /* Paper grain: 160px feTurbulence tile, so the flat paper reads as printed stock. Purely cosmetic. */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.07 0 0 0 0 0.07 0 0 0 0 0.07 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.043 0 0 0 0 0.102 0 0 0 0 0.2 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   color: var(--ink);
   font-family: var(--display);
   font-size: 1rem;
@@ -88,7 +93,7 @@ a { color: inherit; }
 .skip:focus-visible {
   transform: translateY(0);
   outline: 3px solid var(--accent);
-  outline-offset: 0;
+  outline-offset: 3px;
 }
 
 /* Top bar. Phones: brand row scrolls away, the five-cell nav sticks (header is display:contents,
@@ -143,7 +148,7 @@ body { position: relative; }
   font-weight: 500;
   text-decoration: none;
 }
-.sitenav a:hover { background: var(--accent); }
+.sitenav a:hover { background: var(--accent); color: var(--paper); }
 .sitenav a[aria-current="true"] { background: var(--ink); color: var(--paper); }
 .sitenav a:focus-visible { outline-offset: -5px; }
 
@@ -279,7 +284,7 @@ body { position: relative; }
 }
 .btn-dl { gap: 10px; background: var(--ink); color: var(--paper); box-shadow: 4px 4px 0 var(--accent); }
 .btn-line { background: var(--paper); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
-.btn:hover { background: var(--accent); color: var(--ink); }
+.btn:hover { background: var(--accent); color: var(--paper); }
 .btn-dl:hover { background: var(--ink); color: var(--paper); }
 .btn:hover,
 .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 transparent; }
@@ -305,8 +310,8 @@ body { position: relative; }
 .fig-arch {
   border: var(--rule);
   border-bottom-width: 0;
-  background-color: #E4DFD2;
-  background-image: radial-gradient(rgba(17, 17, 17, 0.28) 1.2px, transparent 1.6px);
+  background-color: var(--arch);
+  background-image: radial-gradient(rgba(11, 26, 51, 0.28) 1.2px, transparent 1.6px);
   background-size: 8px 8px;
 }
 .figure picture {
@@ -373,12 +378,12 @@ body { position: relative; }
   border: var(--rule);
   background: var(--paper);
 }
-.rail a:hover { background: var(--accent); }
+.rail a:hover { background: var(--accent); color: var(--paper); }
 
 /* Company strip */
 .strip {
   border-top: var(--rule);
-  background: #E9E5DA;
+  background: var(--band);
 }
 .strip-row { padding-block: 18px; }
 .strip-label {
@@ -650,7 +655,7 @@ h2 {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-on-ink);
 }
 .chips {
   display: flex;
@@ -681,7 +686,7 @@ h2 {
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
-.row-links a:hover { background: var(--accent); }
+.row-links a:hover { background: var(--accent); color: var(--paper); }
 
 code {
   font-family: var(--mono);
@@ -697,8 +702,8 @@ code {
   color: var(--paper);
 }
 .contact h2 { border-bottom-color: var(--paper); }
-.contact .idx { color: var(--accent); }
-.contact :focus-visible { outline-color: var(--accent); }
+.contact .idx { color: var(--accent-on-ink); }
+.contact :focus-visible { outline-color: var(--accent-on-ink); }
 .contact-line {
   margin-top: 24px;
   max-width: 30em;
@@ -713,12 +718,12 @@ code {
   font-size: clamp(1.75rem, 8.5vw, 4.25rem);
   line-height: 1.1;
   text-decoration: underline;
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--accent-on-ink);
   text-decoration-thickness: 4px;
   text-underline-offset: 6px;
   overflow-wrap: anywhere;
 }
-.contact-mail a:hover { background: var(--accent); color: var(--ink); }
+.contact-mail a:hover { background: var(--accent); color: var(--paper); }
 .contact-links {
   display: grid;
   gap: 0;
@@ -735,7 +740,7 @@ code {
   font-size: 0.9375rem;
   font-weight: 500;
 }
-.contact-links a:hover { background: var(--accent); color: var(--ink); }
+.contact-links a:hover { background: var(--accent); color: var(--paper); }
 
 .docref { margin-top: 4px; }
 .footer {
@@ -800,7 +805,7 @@ code {
   .sitenav ul { display: flex; gap: 4px; }
   .sitenav li + li { border-left: 0; }
   .sitenav a { min-height: 44px; padding: 0 16px; font-size: 0.875rem; }
-  .sitenav a:hover { background: var(--accent); }
+  .sitenav a:hover { background: var(--accent); color: var(--paper); }
 
   .hero { padding-block: 56px 72px; }
   .hero-grid {
@@ -876,7 +881,7 @@ code {
   .spec td:nth-child(3) { width: 15%; }
   .spec td:nth-child(4) { width: 12%; font-family: var(--mono); font-size: 0.875rem; }
   .spec tbody tr:hover th[scope="row"],
-  .spec tbody tr:hover td { background: #E8E4DA; }
+  .spec tbody tr:hover td { background: var(--row-hover); }
 
   .skill-row { grid-template-columns: 14rem minmax(0, 1fr); }
   .edu li { grid-template-columns: 14rem minmax(0, 1fr); }
