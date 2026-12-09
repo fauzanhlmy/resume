@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Securities OMS &amp; Market Info System | Fauzan Hilmy Abyan</title>
+  <meta name="description" content="Order management for 32,000+ active traders and a market data system fed by the Indonesia Stock Exchange.">
+  <link rel="canonical" href="https://fauzanhlmy.github.io/resume/projects/securities-oms.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Securities OMS &amp; Market Info System | Fauzan Hilmy Abyan">
+  <meta property="og:description" content="Order management for 32,000+ active traders and a market data system fed by the Indonesia Stock Exchange.">
+  <meta property="og:url" content="https://fauzanhlmy.github.io/resume/projects/securities-oms.html">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/story.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Fauzan Hilmy Abyan, home">
+      <img src="../favicon.svg" width="40" height="40" alt="">
+      <span class="brand-name">Fauzan Hilmy Abyan</span>
+    </a>
+
+    <nav class="sitenav" aria-label="Sections">
+      <ul>
+        <li><a href="../index.html#origins"><span class="nav-n" aria-hidden="true">01</span>Origins</a></li>
+        <li><a href="../index.html#career"><span class="nav-n" aria-hidden="true">02</span>Career</a></li>
+        <li><a href="../index.html#work" aria-current="true"><span class="nav-n" aria-hidden="true">03</span>Work</a></li>
+        <li><a href="../index.html#toolbox"><span class="nav-n" aria-hidden="true">04</span>Toolbox</a></li>
+        <li><a href="../index.html#contact"><span class="nav-n" aria-hidden="true">05</span>Contact</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn-dl" href="../assets/Fauzan_Hilmy_Abyan_CV_2026_BE.pdf" download>
+      Download CV
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 2v10M5.5 8 10 12.5 14.5 8M3 17h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+    </a>
+  </header>
+
+  <div class="progress" aria-hidden="true"></div>
+
+  <main id="main">
+    <article class="story wrap">
+      <header class="story-head">
+        <p class="story-n" aria-hidden="true"><span class="story-n-big">02</span><span class="story-n-of">/ 11</span></p>
+        <span class="sr">Project 2 of 11</span>
+        <h1><span class="vt" style="view-transition-name: p-securities-oms">Securities OMS &amp; Market Info System</span></h1>
+        <p class="dek">The trading platform of a stock brokerage: order management for 32,000+ active traders and a market data system fed by the Indonesia Stock Exchange.</p>
+
+        <dl class="story-meta">
+          <div><dt>Role</dt><dd>Manager / Architect</dd></div>
+          <div><dt>Organisation</dt><dd>BNI Sekuritas</dd></div>
+          <div><dt>Years</dt><dd>2024 to now</dd></div>
+          <div class="meta-stack"><dt>Stack</dt><dd>Java, Spring Boot, PostgreSQL, Redis, Kafka, Docker, Kubernetes (GKE), Jenkins, ELK, AppDynamics</dd></div>
+          <div><dt>Reading time</dt><dd>3 min</dd></div>
+        </dl>
+
+        <p class="story-note">I keep this one general: no internal system names, vendors or designs. The numbers are the ones already in my CV.</p>
+      </header>
+
+      <div class="story-body">
+        <nav class="toc" aria-label="On this page">
+          <ol>
+            <li><a href="#problem">The problem</a></li>
+            <li><a href="#role">My role</a></li>
+            <li><a href="#approach">The approach</a></li>
+            <li><a href="#hard-part">The hard part</a></li>
+            <li><a href="#outcome">Outcome</a></li>
+            <li><a href="#lessons">Lessons</a></li>
+          </ol>
+        </nav>
+
+        <div class="story-main">
+          <section id="problem" aria-labelledby="problem-title">
+            <h2 id="problem-title">The problem</h2>
+            <p>A brokerage platform does two jobs at the same time. It has to accept and track every order correctly, and it has to get market prices to every trader quickly enough to act on. Traders notice the moment either one slows down.</p>
+            <p>When I joined in 2024, the platform was a legacy system built in-house. No developer had maintained it since 2022, so all I had to learn from were old notes and the running system itself.</p>
+          </section>
+
+          <section id="role" aria-labelledby="role-title">
+            <h2 id="role-title">My role</h2>
+            <p>I joined BNI Sekuritas in 2024 as Manager, System Development. I lead the technical architecture and delivery of the order management system, and I designed the market information system. I support the Head of System Development as the technical bridge between business plans and engineering work, and I run the proof-of-concept evaluations whenever we consider a third-party product.</p>
+            <p>The team is small: two senior engineers including me, plus two outsourced developers.</p>
+          </section>
+
+          <section id="approach" aria-labelledby="approach-title">
+            <h2 id="approach-title">The approach</h2>
+            <p>Orders and market data travel in opposite directions, so the page shows them as two lanes. The platform covers both: traders place orders through it, and they follow the market through it.</p>
+            <p>Orders go out: trader apps send orders through a gateway to the order management system, which tracks each order and passes it to the exchange connection. Portfolio tracking reads the results so traders see their holdings.</p>
+            <p>Market data comes in: the exchange feed arrives at a set of market data services, which pass it through a message queue to the trader apps.</p>
+            <p>I also set the engineering standards the teams work to: code review rules, automated tests at 80%+ coverage, CI/CD pipelines, and monitoring and alerting with ELK and AppDynamics.</p>
+
+            <figure class="diagram">
+              <svg viewBox="0 0 320 676" role="img" aria-labelledby="dg-securities-oms-t dg-securities-oms-d" focusable="false">
+                <title id="dg-securities-oms-t">Orders go out to the exchange, and market data comes back in on a second lane.</title>
+                <desc id="dg-securities-oms-d">Two lanes, each read from top to bottom. Lane one, Orders, has five steps: trader apps (web and mobile), API gateway, order management, exchange connection, IDX. Lane two, Market data, has four steps: IDX feed, market data services, message queue, trader apps. Order management and the message queue are highlighted as the focus of each lane.</desc>
+
+                <text class="dg-lane" x="20" y="12">Orders</text>
+                <path class="dg-line" pathLength="1" d="M20 24h280v44H20z"/>
+                <text class="dg-label" x="160" y="42" text-anchor="middle"><tspan x="160" dy="0">Trader apps</tspan><tspan x="160" dy="17">web, mobile</tspan></text>
+                <path class="dg-line dg-arrow" pathLength="1" d="M160 68v22"/>
+                <path class="dg-head" d="M155 88h10l-5 8z"/>
+                <path class="dg-line" pathLength="1" d="M20 96h280v44H20z"/>
+                <text class="dg-label" x="160" y="123" text-anchor="middle">API gateway</text>
+                <path class="dg-line dg-arrow" pathLength="1" d="M160 140v22"/>
+                <path class="dg-head" d="M155 160h10l-5 8z"/>
+                <path class="dg-line dg-focus" pathLength="1" d="M20 168h280v44H20z"/>
+                <text class="dg-label dg-on-red" x="160" y="195" text-anchor="middle">Order management</text>
+                <path class="dg-line dg-arrow" pathLength="1" d="M160 212v22"/>
+                <path class="dg-head" d="M155 232h10l-5 8z"/>
+                <path class="dg-line" pathLength="1" d="M20 240h280v44H20z"/>
+                <text class="dg-label" x="160" y="267" text-anchor="middle">Exchange connection</text>
+                <path class="dg-line dg-arrow" pathLength="1" d="M160 284v22"/>
+                <path class="dg-head" d="M155 304h10l-5 8z"/>
+                <path class="dg-line" pathLength="1" d="M20 312h280v44H20z"/>
+                <text class="dg-label" x="160" y="339" text-anchor="middle">IDX</text>
+                <text class="dg-lane" x="20" y="396">Market data</text>
+                <path class="dg-line" pathLength="1" d="M20 408h280v44H20z"/>
+                <text class="dg-label" x="160" y="435" text-anchor="middle">IDX feed</text>
+                <path class="dg-line dg-arrow" pathLength="1" d="M160 452v22"/>
+                <path class="dg-head" d="M155 472h10l-5 8z"/>
+                <path class="dg-line" pathLength="1" d="M20 480h280v44H20z"/>
+                <text class="dg-label" x="160" y="507" text-anchor="middle">Market data services</text>
+                <path class="dg-line dg-arrow" pathLength="1" d="M160 524v22"/>
+                <path class="dg-head" d="M155 544h10l-5 8z"/>
+                <path class="dg-line dg-focus" pathLength="1" d="M20 552h280v44H20z"/>
+                <text class="dg-label dg-on-red" x="160" y="579" text-anchor="middle">Message queue</text>
+                <path class="dg-line dg-arrow" pathLength="1" d="M160 596v22"/>
+                <path class="dg-head" d="M155 616h10l-5 8z"/>
+                <path class="dg-line" pathLength="1" d="M20 624h280v44H20z"/>
+                <text class="dg-label" x="160" y="651" text-anchor="middle">Trader apps</text>
+              </svg>
+              <figcaption>Orders go out to the exchange, prices come back in.</figcaption>
+              <p class="diagram-note">Simplified for this page; not the production design.</p>
+            </figure>
+          </section>
+
+          <section id="hard-part" aria-labelledby="hard-part-title">
+            <h2 id="hard-part-title">The hard part</h2>
+            <p>Market data latency. Most of the delay came from old versions of Java and of the message broker, inefficient code, and caching that was missing or set up wrong. I upgraded Java and the broker, rewrote the slow code paths, and added the right caching. Market data latency came down by 60%.</p>
+            <blockquote class="pull" aria-hidden="true"><p>Most of the delay came from old versions of Java and of the message broker, inefficient code, and caching that was missing or set up wrong.</p></blockquote>
+            <p>I also ran proof-of-concept evaluations of third-party products, among them security tooling, application monitoring, and an OUCH protocol connection for sending orders to the exchange.</p>
+          </section>
+
+          <section id="outcome" aria-labelledby="outcome-title">
+            <h2 id="outcome-title">Outcome</h2>
+            <ul class="figures figures-5">
+              <li><span class="fig-n">32K+</span><span class="fig-l">active traders on the platform</span></li>
+              <li><span class="fig-n">1M+</span><span class="fig-l">orders processed a day</span></li>
+              <li><span class="fig-n">60%</span><span class="fig-l">lower market data latency</span></li>
+              <li><span class="fig-n">5+</span><span class="fig-l">vendor products evaluated by proof of concept</span></li>
+              <li><span class="fig-n">80%+</span><span class="fig-l">automated test coverage, set as a team standard</span></li>
+            </ul>
+          </section>
+
+          <section id="lessons" aria-labelledby="lessons-title">
+            <h2 id="lessons-title">Lessons</h2>
+            <p>Moving to a brokerage meant learning a new industry. I work with departments across the company, and outside it with the regulator and third parties, including sitting in their meetings. My part is to make the technical decisions and delegate the work.</p>
+          </section>
+        </div>
+      </div>
+
+      <nav class="pager" aria-label="More projects">
+        <a class="pager-prev" href="orbit-ledger.html" rel="prev"><span class="pager-dir">Previous</span>01 Orbit Ledger</a>
+        <a class="pager-all" href="../index.html#work">All work</a>
+      </nav>
+
+      <p class="story-close">Questions about this project? Email me at <a href="mailto:fauzanhlmy@gmail.com">fauzanhlmy@gmail.com</a>.</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <p class="wrap">&copy; 2026 Fauzan Hilmy Abyan <span aria-hidden="true">&middot;</span> Built by hand, hosted on GitHub Pages</p>
+    <p class="wrap docref">FHA/CV <span aria-hidden="true">&middot;</span> REV.2026 <span aria-hidden="true">&middot;</span> JKT -6.2088 106.8456</p>
+  </footer>
+
+  <script src="../js/story.js" defer></script>
+</body>
+</html>

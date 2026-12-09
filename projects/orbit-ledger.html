@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit Ledger | Fauzan Hilmy Abyan</title>
+  <meta name="description" content="Open-source Java library: an in-memory ledger engine on the LMAX Disruptor that applies credits and debits in per-account order and emits batched deltas.">
+  <link rel="canonical" href="https://fauzanhlmy.github.io/resume/projects/orbit-ledger.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Orbit Ledger | Fauzan Hilmy Abyan">
+  <meta property="og:description" content="Open-source Java library: an in-memory ledger engine on the LMAX Disruptor that applies credits and debits in per-account order and emits batched deltas.">
+  <meta property="og:url" content="https://fauzanhlmy.github.io/resume/projects/orbit-ledger.html">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/story.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Fauzan Hilmy Abyan, home">
+      <img src="../favicon.svg" width="40" height="40" alt="">
+      <span class="brand-name">Fauzan Hilmy Abyan</span>
+    </a>
+
+    <nav class="sitenav" aria-label="Sections">
+      <ul>
+        <li><a href="../index.html#origins"><span class="nav-n" aria-hidden="true">01</span>Origins</a></li>
+        <li><a href="../index.html#career"><span class="nav-n" aria-hidden="true">02</span>Career</a></li>
+        <li><a href="../index.html#work" aria-current="true"><span class="nav-n" aria-hidden="true">03</span>Work</a></li>
+        <li><a href="../index.html#toolbox"><span class="nav-n" aria-hidden="true">04</span>Toolbox</a></li>
+        <li><a href="../index.html#contact"><span class="nav-n" aria-hidden="true">05</span>Contact</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn-dl" href="../assets/Fauzan_Hilmy_Abyan_CV_2026_BE.pdf" download>
+      Download CV
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 2v10M5.5 8 10 12.5 14.5 8M3 17h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+    </a>
+  </header>
+
+  <div class="progress" aria-hidden="true"></div>
+
+  <main id="main">
+    <article class="story wrap">
+      <header class="story-head">
+        <p class="story-n" aria-hidden="true"><span class="story-n-big">01</span><span class="story-n-of">/ 11</span></p>
+        <span class="sr">Project 1 of 11</span>
+        <h1><span class="vt" style="view-transition-name: p-orbit-ledger">Orbit Ledger</span></h1>
+        <p class="dek">A Java library that keeps account balances in memory, applies credits and debits in strict order per account, and hands back batched deltas for you to save.</p>
+
+        <dl class="story-meta">
+          <div><dt>Role</dt><dd>Author</dd></div>
+          <div><dt>Organisation</dt><dd>Personal project, open source</dd></div>
+          <div><dt>Years</dt><dd>2026</dd></div>
+          <div class="meta-stack"><dt>Stack</dt><dd>Java 17, LMAX Disruptor 4.0, JUnit 5, Mockito, JaCoCo, Maven</dd></div>
+          <div><dt>Reading time</dt><dd>5 min</dd></div>
+        </dl>
+
+        <p class="coord"><span>Maven coordinate</span> <code>io.github.fauzanhlmy:orbit-ledger:1.0.0</code></p>
+        <ul class="row-links">
+          <li><a href="https://fauzanhlmy.github.io/orbit-ledger/" target="_blank" rel="noopener">Docs<span class="sr"> (opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/fauzanhlmy/orbit-ledger" target="_blank" rel="noopener">GitHub<span class="sr"> (opens in a new tab)</span></a></li>
+          <li><a href="https://central.sonatype.com/artifact/io.github.fauzanhlmy/orbit-ledger" target="_blank" rel="noopener">Maven Central<span class="sr"> (opens in a new tab)</span></a></li>
+        </ul>
+      </header>
+
+      <div class="story-body">
+        <nav class="toc" aria-label="On this page">
+          <ol>
+            <li><a href="#problem">The problem</a></li>
+            <li><a href="#role">My role</a></li>
+            <li><a href="#approach">The approach</a></li>
+            <li><a href="#hard-part">The hard part</a></li>
+            <li><a href="#limits">What it does not do</a></li>
+            <li><a href="#outcome">Outcome</a></li>
+            <li><a href="#lessons">Lessons</a></li>
+          </ol>
+        </nav>
+
+        <div class="story-main">
+          <section id="problem" aria-labelledby="problem-title">
+            <h2 id="problem-title">The problem</h2>
+            <p>The usual way to move a balance is one database transaction per movement. Lock the row with <code>SELECT ... FOR UPDATE</code>, update the balance, insert a history row: three statements for every credit or debit. It is correct, and it holds up until many requests hit the same account at once. Then they queue behind the row lock, and the database spends its time making threads wait.</p>
+            <p>I ran into this at DOKU. Ledger updates between our Java applications and the database kept hitting race conditions and deadlocks, and they were painful to deal with. Later I found the LMAX Disruptor and built Orbit Ledger on it, as a way around that class of problem.</p>
+            <p>I wanted to see how far one JVM could go if the balance lived in memory, each account was only ever touched by one thread, and the database saw the result in batches.</p>
+          </section>
+
+          <section id="role" aria-labelledby="role-title">
+            <h2 id="role-title">My role</h2>
+            <p>I wrote all of it: the engine, the unit tests, the stress test, the documentation site and the release. Version 1.0.0 is on Maven Central as <code>io.github.fauzanhlmy:orbit-ledger</code>, signed, with sources and Javadoc, under the MIT license.</p>
+          </section>
+
+          <section id="approach" aria-labelledby="approach-title">
+            <h2 id="approach-title">The approach</h2>
+            <p>Callers never touch a balance directly. They call <code>credit(key, amount)</code> or <code>debit(key, amount)</code>, and that writes an event into a ring buffer: a fixed-size array from the LMAX Disruptor library, allocated once at startup and reused for every event after that. Several threads can publish into it at the same time.</p>
+            <p>Behind the ring sit N worker threads. Every worker sees every event, but each one acts only on accounts whose key hash lands on its own number (<code>hash(key) % N</code>). One account always belongs to one worker, so its events are applied in the order they entered the ring, and no lock guards the balance because no two threads ever share an account.</p>
+            <p>Each worker keeps a small state per account: the pending delta, the pending events and a sequence counter. When an account reaches its release point, the worker hands your callback an <code>OrbitRelease</code>: the account key, the net delta, the running balance and the list of events. Your code turns that into one <code>UPDATE</code> for the balance and one batch <code>INSERT</code> for the history.</p>
+            <p>The release point is configurable. It can be a count (release after 1,000 events), a timer (release every interval), or whichever of the two comes first. You can also release one account, or all of them, by hand. A count alone leaves quiet accounts holding their events until someone releases them, which is why the timer and the combined mode exist.</p>
+            <p>Two options decide how account state enters and leaves memory. A <code>BalanceLoader</code> reads an account's starting balance the first time the engine sees it. An eviction policy can drop the account after each release, so memory follows the accounts that are active instead of every account ever seen.</p>
+            <p>A performance setting picks the Disruptor wait strategy: blocking (STANDARD, quiet CPU when idle) or yielding (MAXIMUM, faster, busier CPU).</p>
+
+            <figure class="diagram">
+              <svg viewBox="0 0 320 412" role="img" aria-labelledby="dg-orbit-ledger-t dg-orbit-ledger-d" focusable="false">
+                <title id="dg-orbit-ledger-t">Events go into one ordered ring, each account belongs to one worker, and the database only sees batched results.</title>
+                <desc id="dg-orbit-ledger-d">Six steps from top to bottom. Your threads call credit and debit. The ring buffer is pre-allocated and ordered. Workers 0 to N minus 1 are picked by the account hash. A release carries the net delta, running balance and events. Your onRelease callback receives it. Your database gets one UPDATE and one batch INSERT.</desc>
+
+                <path class="dg-line" pathLength="1" d="M20 4h280v44H20z"/>
+                <text class="dg-label" x="160" y="22" text-anchor="middle"><tspan x="160" dy="0">Your threads</tspan><tspan x="160" dy="17">credit() / debit()</tspan></text>
+                <path class="dg-line dg-arrow" pathLength="1" d="M160 48v22"/>
+                <path class="dg-head" d="M155 68h10l-5 8z"/>
+
+                <path class="dg-line dg-focus" pathLength="1" d="M20 76h280v44H20z"/>
+                <text class="dg-label dg-on-red" x="160" y="94" text-anchor="middle"><tspan x="160" dy="0">Ring buffer</tspan><tspan x="160" dy="17">pre-allocated, ordered</tspan></text>
+                <path class="dg-line dg-arrow" pathLength="1" d="M160 120v22"/>
+                <path class="dg-head" d="M155 140h10l-5 8z"/>
+
+                <path class="dg-line" pathLength="1" d="M20 148h280v44H20z"/>
+                <text class="dg-label" x="160" y="166" text-anchor="middle"><tspan x="160" dy="0">Workers 0 to N-1</tspan><tspan x="160" dy="17">the account hash picks the worker</tspan></text>
+                <path class="dg-line dg-arrow" pathLength="1" d="M160 192v22"/>
+                <path class="dg-head" d="M155 212h10l-5 8z"/>
+
+                <path class="dg-line" pathLength="1" d="M20 220h280v44H20z"/>
+                <text class="dg-label" x="160" y="238" text-anchor="middle"><tspan x="160" dy="0">Release</tspan><tspan x="160" dy="17">net delta, running balance, events</tspan></text>
+                <path class="dg-line dg-arrow" pathLength="1" d="M160 264v22"/>
+                <path class="dg-head" d="M155 284h10l-5 8z"/>
+
+                <path class="dg-line" pathLength="1" d="M20 292h280v44H20z"/>
+                <text class="dg-label" x="160" y="319" text-anchor="middle">Your onRelease callback</text>
+                <path class="dg-line dg-arrow" pathLength="1" d="M160 336v22"/>
+                <path class="dg-head" d="M155 356h10l-5 8z"/>
+
+                <path class="dg-line" pathLength="1" d="M20 364h280v44H20z"/>
+                <text class="dg-label" x="160" y="382" text-anchor="middle"><tspan x="160" dy="0">Your database</tspan><tspan x="160" dy="17">1 UPDATE + 1 batch INSERT</tspan></text>
+              </svg>
+              <figcaption>Events go into one ordered ring. Each account belongs to one worker. The database only sees batched results.</figcaption>
+            </figure>
+          </section>
+
+          <section id="hard-part" aria-labelledby="hard-part-title">
+            <h2 id="hard-part-title">The hard part</h2>
+            <p>Order against parallelism. The Disruptor can also hand each event to whichever worker is free. That spreads the load well and breaks ordering: two debits on the same account could run on two threads at once. Orbit Ledger uses the other wiring, because it keeps each account's events in strict order with no race between workers: every worker reads every event and skips the ones that are not its accounts. Each worker reads events it will never use, but the check is one comparison on a hash already stored in the event. In exchange, per-account order holds without a single lock.</p>
+            <blockquote class="pull" aria-hidden="true"><p>Each worker reads events it will never use. In exchange, per-account order holds without a single lock.</p></blockquote>
+            <p>The second hard part sits at the edge, where the engine hands off to your code. If you combine eviction with a <code>BalanceLoader</code> and write to the database asynchronously, the next event for an evicted account can load its balance before your write has landed, and start from a stale number. The documentation says so: in that setup, keep <code>onRelease</code> synchronous.</p>
+          </section>
+
+          <section id="limits" aria-labelledby="limits-title">
+            <h2 id="limits-title">What it does not do</h2>
+            <p>A ledger is about trust, so the limits belong on the page.</p>
+            <p>Events live in memory until they are released. If the process dies before a release, those events are gone unless the caller recorded the requests somewhere else first. Persistence and recovery are the caller's job.</p>
+            <p>One way to cover that is to record each request durably before you call the engine, for example in a log or a queue, and when the process starts, replay the requests that were not yet released. The library does not do this for you.</p>
+            <p><code>debit</code> does not check for funds, so a balance can go negative. Validation happens before you call the engine.</p>
+          </section>
+
+          <section id="outcome" aria-labelledby="outcome-title">
+            <h2 id="outcome-title">Outcome</h2>
+            <p>I measured it with a stress test that keeps its own books. It generates orders from a fixed random seed across 100,000 accounts, works out the expected final balance of every account on its own, runs the orders through the engine, and then compares every account and checks every per-account sequence. The clock covers publishing all orders, the final release and the wait for the last callback, with no sleeps.</p>
+
+            <ul class="figures">
+              <li><span class="fig-n">18</span><span class="fig-l">stress runs: 3 release types, 2 performance modes, 1, 2 and 3 million orders</span></li>
+              <li><span class="fig-n">0</span><span class="fig-l">balance mismatches and sequence errors, in every run</span></li>
+              <li><span class="fig-n">2.1M to 4.5M</span><span class="fig-l">operations per second across the runs</span></li>
+              <li><span class="fig-n">751 MB</span><span class="fig-l">peak heap, in the largest run</span></li>
+            </ul>
+            <p class="fig-context">One run per configuration on a single developer machine, JDK 17, 6 worker threads, a ring of 524,288 slots, a release threshold of 1,000, one publishing thread, and a callback that writes to an in-memory map instead of a database. These numbers describe the engine on its own, not a full system with a database behind it.</p>
+
+            <p>What batching does by construction: for one busy account with a threshold of 1,000, 10,000 updates become 10 releases, which is 20 statements (10 updates, 10 batch inserts) instead of 30,000. Across many accounts the saving depends on how many events each account collects before it is released.</p>
+          </section>
+
+          <section id="lessons" aria-labelledby="lessons-title">
+            <h2 id="lessons-title">Lessons</h2>
+            <p>A throughput number means nothing on its own. I put the balance check inside the same run as the speed test, so every speed figure is also a correctness result.</p>
+            <p>The race conditions and deadlocks I fought at DOKU came from many threads updating one row. Giving each account to exactly one thread removed the problem instead of managing it.</p>
+            <p>Putting it on Maven Central made me treat it as a product: signed releases, Javadoc, a docs site, and the limits written down where users will see them.</p>
+          </section>
+        </div>
+      </div>
+
+      <nav class="pager" aria-label="More projects">
+        <a class="pager-next" href="securities-oms.html" rel="next"><span class="pager-dir">Next</span>02 Securities OMS &amp; Market Info System</a>
+        <a class="pager-all" href="../index.html#work">All work</a>
+      </nav>
+
+      <p class="story-close">Questions about this project? Email me at <a href="mailto:fauzanhlmy@gmail.com">fauzanhlmy@gmail.com</a>.</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <p class="wrap">&copy; 2026 Fauzan Hilmy Abyan <span aria-hidden="true">&middot;</span> Built by hand, hosted on GitHub Pages</p>
+    <p class="wrap docref">FHA/CV <span aria-hidden="true">&middot;</span> REV.2026 <span aria-hidden="true">&middot;</span> JKT -6.2088 106.8456</p>
+  </footer>
+
+  <script src="../js/story.js" defer></script>
+</body>
+</html>
