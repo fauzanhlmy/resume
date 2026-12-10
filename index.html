@@ -11,14 +11,13 @@
   <meta property="og:title" content="Fauzan Hilmy Abyan | Software Engineer">
   <meta property="og:description" content="I build the systems behind payments and securities trading. Nine years in Indonesian fintech.">
   <meta name="theme-color" content="#FFFFFF">
-  <script>var m={origins:'chapters/university.html',education:'chapters/university.html',work:'work.html',projects:'work.html#projects',toolbox:'work.html#toolbox',skills:'work.html#toolbox'},t=m[location.hash.slice(1)];if(t)location.replace(t)</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="img/fauzan.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/cover.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -31,9 +30,10 @@
 
     <nav class="sitenav" aria-label="Site">
       <ul>
-        <li><a href="index.html#contents">Contents</a></li>
-        <li><a href="work.html">Work</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="blog/index.html">Blog</a></li>
       </ul>
     </nav>
 
@@ -80,22 +80,22 @@
     <section class="figures wrap" aria-label="Highlights">
       <h2 class="sr">Highlights</h2>
       <ul class="fig-row">
-        <li><a href="chapters/infomedia.html">
+        <li><a href="#experience">
           <span class="fig-n">9+</span>
           <span class="fig-l">Years in software</span>
           <span class="fig-c">Since 2017</span>
         </a></li>
-        <li><a href="work.html#projects">
+        <li><a href="#projects">
           <span class="fig-n">15+</span>
           <span class="fig-l">Projects delivered</span>
           <span class="fig-c">Trading, payments, mobility, enterprise</span>
         </a></li>
-        <li><a href="work.html#certifications">
+        <li><a href="#certifications">
           <span class="fig-n">6</span>
           <span class="fig-l">Certifications</span>
           <span class="fig-c">Google, KOMINFO DTS, DOKU Academy and more</span>
         </a></li>
-        <li><a href="chapters/now.html#binus">
+        <li><a href="education/binus.html">
           <span class="fig-n">Master's</span>
           <span class="fig-l">In progress</span>
           <span class="fig-c">Information Systems Management, BINUS University</span>
@@ -103,65 +103,319 @@
       </ul>
     </section>
 
-    <section class="contents wrap sec" id="contents" aria-labelledby="contents-title">
+    <section class="sec wrap" id="experience" aria-labelledby="experience-title">
       <span class="anchor" id="career"></span>
-      <span class="anchor" id="experience"></span>
-      <h2 id="contents-title">Contents</h2>
+      <span class="anchor" id="contents"></span>
+      <h2 id="experience-title">Experience</h2>
       <div class="sec-body">
-        <ol class="toc">
-          <li class="toc-row">
-            <span class="anchor" id="origins"></span>
-            <span class="anchor" id="education"></span>
-            <span class="toc-no" aria-hidden="true">01</span>
-            <a class="toc-link" href="chapters/university.html"><span class="vt" style="view-transition-name: c-university">Student years</span></a>
-            <span class="toc-yr">2013 to 2017</span>
-            <p class="toc-dek">A computer science degree, a final project that mapped dengue fever cases, and an internship.</p>
+        <p class="lead">Four roles since 2017, newest first. Today I run system development at a stock brokerage. Before that I led the team behind a payment core, wrote payment APIs, and started out building web apps for enterprise clients.</p>
+        <ol class="rows rows-jobs">
+          <li class="row">
+            <p class="row-n"><span class="now" aria-hidden="true"></span>2024 to now</p>
+            <div class="row-main">
+              <h3 class="row-title"><a href="experience/bni-sekuritas.html"><span class="vt" style="view-transition-name: e-bni-sekuritas">BNI Sekuritas</span></a></h3>
+              <p class="row-role">Manager, System Development<span class="sr"> (current role)</span></p>
+              <p class="row-sum">I lead the architecture and delivery of the securities trading platform, run evaluations of third-party products, and set the engineering standards, working with the Head of System Development as the bridge between business plans and engineering work.</p>
+              <div class="row-projs">
+                <p class="row-lab">Projects:</p>
+                <ul>
+                  <li><a href="projects/securities-oms.html">Securities OMS &amp; Market Info System</a></li>
+                  <li><a href="projects/let-it-flo.html">Let it FLO</a> (side project)</li>
+                  <li>Flex of Fast company website (side project)</li>
+                </ul>
+              </div>
+              <p class="row-links"><a href="experience/bni-sekuritas.html">Read the story<span class="sr"> about BNI Sekuritas</span></a></p>
+            </div>
           </li>
-          <li class="toc-row">
-            <span class="toc-no" aria-hidden="true">02</span>
-            <a class="toc-link" href="chapters/infomedia.html"><span class="vt" style="view-transition-name: c-infomedia">First job</span></a>
-            <span class="toc-yr">2017 to 2018</span>
-            <p class="toc-dek">Web applications for enterprise clients, and two online Java courses on the side.</p>
+          <li class="row">
+            <p class="row-n">2018 to 2024</p>
+            <div class="row-main">
+              <h3 class="row-title"><a href="experience/doku.html"><span class="vt" style="view-transition-name: e-doku">DOKU</span></a></h3>
+              <ul class="row-roles">
+                <li>Technical Lead, 2020 to 2024</li>
+                <li>Software Engineer, 2018 to 2019</li>
+              </ul>
+              <p class="row-sum">I joined DOKU in December 2018 and spent my first three months in DOKU Academy, its incubation program for new software engineers. I led a team of 8 engineers building the financial core and settlement platforms, and I became the technical contact between the product teams and engineering.</p>
+              <div class="row-projs">
+                <p class="row-lab">Projects:</p>
+                <ul>
+                  <li>Financial Core &amp; Settlement Platform</li>
+                  <li>QRIS Payment Gateway</li>
+                  <li>T-Pay e-Wallet &amp; DOKU Wallet Core</li>
+                </ul>
+              </div>
+              <p class="row-links"><a href="experience/doku.html">Read the story<span class="sr"> about DOKU</span></a></p>
+            </div>
           </li>
-          <li class="toc-row">
-            <span class="toc-no" aria-hidden="true">03</span>
-            <a class="toc-link" href="chapters/doku.html"><span class="vt" style="view-transition-name: c-doku">Payments at DOKU</span></a>
-            <span class="toc-yr">2018 to 2024</span>
-            <p class="toc-dek">From DOKU Academy to software engineer to technical lead of the team behind the payment core.</p>
+          <li class="row">
+            <p class="row-n">2017 to 2018</p>
+            <div class="row-main">
+              <h3 class="row-title"><a href="experience/infomedia.html"><span class="vt" style="view-transition-name: e-infomedia">PT Infomedia Nusantara</span></a></h3>
+              <p class="row-role">Web Developer</p>
+              <p class="row-sum">My first job. I built custom web applications for enterprise clients and was their main technical contact, so I heard requirements first-hand and supported the apps once they were in production.</p>
+              <div class="row-projs">
+                <p class="row-lab">Projects:</p>
+                <ul>
+                  <li>e-Recruitment for Pertamina</li>
+                  <li>Sharedvis career portal</li>
+                  <li><a href="projects/dms-telkom.html">Document management system for Telkom</a></li>
+                  <li><a href="projects/whistleblowing-btn.html">Whistleblowing system for Bank BTN</a></li>
+                </ul>
+              </div>
+              <p class="row-links"><a href="experience/infomedia.html">Read the story<span class="sr"> about PT Infomedia Nusantara</span></a></p>
+            </div>
           </li>
-          <li class="toc-row">
-            <span class="toc-no" aria-hidden="true">04</span>
-            <a class="toc-link" href="chapters/bni-sekuritas.html"><span class="vt" style="view-transition-name: c-bni-sekuritas">Securities trading at BNI Sekuritas</span></a>
-            <span class="toc-yr">2024 to now</span>
-            <p class="toc-dek">Running system development at a stock brokerage, with two side projects alongside.</p>
+          <li class="row">
+            <p class="row-n">2016</p>
+            <div class="row-main">
+              <h3 class="row-title"><a href="education/telkom-university.html#internship">PT Dirgantara Indonesia</a></h3>
+              <p class="row-role">IT intern</p>
+              <p class="row-sum">My first look at IT inside a large organisation. I helped with hardware and software procurement and took part in compliance audits.</p>
+              <p class="row-links"><a href="education/telkom-university.html#internship">Read the story<span class="sr"> about PT Dirgantara Indonesia</span></a></p>
+            </div>
           </li>
-          <li class="toc-row">
-            <span class="toc-no" aria-hidden="true">05</span>
-            <a class="toc-link" href="chapters/now.html"><span class="vt" style="view-transition-name: c-now">Now</span></a>
-            <span class="toc-yr">2026</span>
-            <p class="toc-dek">An open-source ledger library, and back to school for a master's degree.</p>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="projects" aria-labelledby="projects-title">
+      <span class="anchor" id="work"></span>
+      <h2 id="projects-title">Projects</h2>
+      <div class="sec-body">
+        <p class="lead">Eleven projects. Rows with a link open the full story: the problem, what I did, and what came out of it.</p>
+        <ol class="rows rows-proj">
+          <li class="row is-link">
+            <span class="row-n" aria-hidden="true">01</span>
+            <div class="row-main">
+              <h3 class="row-title"><a href="projects/orbit-ledger.html"><span class="vt" style="view-transition-name: p-orbit-ledger">Orbit Ledger</span></a></h3>
+              <p class="row-sum">A Java library that keeps account balances in memory, applies credits and debits in strict order per account, and hands back batched deltas for you to save.</p>
+              <p class="row-stack">Java 17, LMAX Disruptor, Maven Central, MIT</p>
+            </div>
+            <div class="row-meta">
+              <p>Author &middot; Personal, open source &middot; 2026</p>
+            </div>
+          </li>
+          <li class="row is-link">
+            <span class="row-n" aria-hidden="true">02</span>
+            <div class="row-main">
+              <h3 class="row-title"><a href="projects/securities-oms.html"><span class="vt" style="view-transition-name: p-securities-oms">Securities OMS &amp; Market Info System</span></a></h3>
+              <p class="row-sum">The trading platform of a stock brokerage: order management for 32,000+ active traders and a market data system fed by the Indonesia Stock Exchange.</p>
+              <p class="row-stack">Java, Spring Boot, Kafka, Kubernetes (GKE)</p>
+            </div>
+            <div class="row-meta">
+              <p>Manager, System Development (architecture lead) &middot; BNI Sekuritas &middot; 2024 to now</p>
+            </div>
+          </li>
+          <li class="row is-link">
+            <span class="row-n" aria-hidden="true">03</span>
+            <div class="row-main">
+              <h3 class="row-title"><a href="projects/let-it-flo.html"><span class="vt" style="view-transition-name: p-let-it-flo">Let it FLO</span></a></h3>
+              <p class="row-sum">Migration planning for a toll payment and mobility platform: moving each toll gate to a new system with as few failures as possible.</p>
+              <p class="row-stack">Kafka</p>
+            </div>
+            <div class="row-meta">
+              <p>Consulting Solution Architect &middot; PT Jasa Marga &middot; 2024</p>
+            </div>
+          </li>
+          <li class="row">
+            <span class="row-n" aria-hidden="true">04</span>
+            <div class="row-main">
+              <h3 class="row-title">Financial Core &amp; Settlement Platform</h3>
+              <p class="row-sum">Payment core at 1M+ transactions a day, with automated escrow reconciliation that cut a 2-hour manual job to 15 minutes, 88% faster.</p>
+              <p class="row-stack">Java, Go, Kafka, PostgreSQL</p>
+            </div>
+            <div class="row-meta">
+              <p>Technical Lead &middot; DOKU &middot; 2020 to 2024</p>
+            </div>
+          </li>
+          <li class="row">
+            <span class="row-n" aria-hidden="true">05</span>
+            <div class="row-main">
+              <h3 class="row-title">QRIS Payment Gateway</h3>
+              <p class="row-sum">Gateway for QRIS, Indonesia&rsquo;s national QR payment standard: 50K+ transactions a day for large e-commerce clients.</p>
+            </div>
+            <div class="row-meta">
+              <p>Engineer &middot; DOKU &middot; 2020</p>
+            </div>
+          </li>
+          <li class="row">
+            <span class="row-n" aria-hidden="true">06</span>
+            <div class="row-main">
+              <h3 class="row-title">T-Pay e-Wallet &amp; DOKU Wallet Core</h3>
+              <p class="row-sum">T-Pay wallet features and DOKU wallet core APIs; a Redis cache cut average API time from 500 ms to 180 ms.</p>
+              <p class="row-stack">Java, Spring Boot, Redis, RabbitMQ</p>
+            </div>
+            <div class="row-meta">
+              <p>Software Engineer &middot; DOKU &middot; 2019</p>
+            </div>
+          </li>
+          <li class="row">
+            <span class="row-n" aria-hidden="true">07</span>
+            <div class="row-main">
+              <h3 class="row-title">Flex of Fast company website</h3>
+              <p class="row-sum">A rebuild of the Flex of Fast company profile website.</p>
+            </div>
+            <div class="row-meta">
+              <p>Developer &middot; Flex of Fast &middot; 2024</p>
+            </div>
+          </li>
+          <li class="row">
+            <span class="row-n" aria-hidden="true">08</span>
+            <div class="row-main">
+              <h3 class="row-title">e-Recruitment for Pertamina</h3>
+              <p class="row-sum">A recruitment platform built for Pertamina that handles more than 10,000 applicants a year.</p>
+            </div>
+            <div class="row-meta">
+              <p>Full-stack Developer &middot; Infomedia, for Pertamina &middot; 2018</p>
+            </div>
+          </li>
+          <li class="row">
+            <span class="row-n" aria-hidden="true">09</span>
+            <div class="row-main">
+              <h3 class="row-title">Sharedvis career portal</h3>
+              <p class="row-sum">A career portal I built as a full-stack developer at Infomedia in 2018.</p>
+            </div>
+            <div class="row-meta">
+              <p>Full-stack Developer &middot; Infomedia &middot; 2018</p>
+            </div>
+          </li>
+          <li class="row is-link">
+            <span class="row-n" aria-hidden="true">10</span>
+            <div class="row-main">
+              <h3 class="row-title"><a href="projects/dms-telkom.html"><span class="vt" style="view-transition-name: p-dms-telkom">Document management system for Telkom</span></a></h3>
+              <p class="row-sum">A document management system for Telkom, one central place to store and read more than 10,000 documents, with role-based access and version tracking.</p>
+              <p class="row-stack">PHP, Laravel, JavaScript, MySQL</p>
+            </div>
+            <div class="row-meta">
+              <p>Full-stack Developer &middot; Infomedia, for Telkom &middot; 2018</p>
+            </div>
+          </li>
+          <li class="row is-link">
+            <span class="row-n" aria-hidden="true">11</span>
+            <div class="row-main">
+              <h3 class="row-title"><a href="projects/whistleblowing-btn.html"><span class="vt" style="view-transition-name: p-whistleblowing-btn">Whistleblowing system for Bank BTN</span></a></h3>
+              <p class="row-sum">A whistleblowing portal for Bank BTN with encrypted, anonymous submissions and a case tracking dashboard. I was the technical writer on the project.</p>
+              <p class="row-stack">Laravel, MySQL</p>
+            </div>
+            <div class="row-meta">
+              <p>Technical Writer &middot; Infomedia, for Bank BTN &middot; 2018</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="education" aria-labelledby="education-title">
+      <span class="anchor" id="origins"></span>
+      <h2 id="education-title">Education</h2>
+      <div class="sec-body">
+        <p class="lead">A computer science degree and the courses I took along the way. In 2026 I went back to school.</p>
+        <ol class="rows rows-edu">
+          <li class="row is-link">
+            <p class="row-n">2026</p>
+            <div class="row-main">
+              <h3 class="row-title"><a href="education/binus.html"><span class="vt" style="view-transition-name: e-binus">BINUS University</span></a></h3>
+              <p class="row-role">Master of Information Systems Management <span class="tag">In progress</span></p>
+              <p class="row-sum">I want to deepen my knowledge of the IT and information systems field, especially how IT is managed at the strategic level.</p>
+            </div>
+          </li>
+          <li class="row is-link">
+            <p class="row-n">2013 to 2017</p>
+            <div class="row-main">
+              <h3 class="row-title"><a href="education/telkom-university.html"><span class="vt" style="view-transition-name: e-telkom-university">Telkom University</span></a></h3>
+              <p class="row-role">Bachelor of Computer Science</p>
+              <p class="row-sum">For my final project I built a real-time map of dengue fever cases in Bandung.</p>
+            </div>
           </li>
         </ol>
 
-        <h3 class="toc-sub" id="reference-title">Reference</h3>
-        <ul class="toc toc-ref" aria-labelledby="reference-title">
-          <li class="toc-row">
-            <span class="anchor" id="work"></span>
-            <span class="anchor" id="projects"></span>
-            <a class="toc-link" href="work.html#projects">Work index</a>
-            <span class="toc-yr">11 projects</span>
+        <h3 class="sub" id="certifications">Courses and certifications</h3>
+        <ol class="rows certs" aria-labelledby="certifications">
+          <li class="row is-link">
+            <span class="cert-y">2018</span>
+            <h4 class="cert-n"><a href="experience/infomedia.html#java-courses">Java Programming Fundamentals</a></h4>
+            <p class="cert-i">SoloLearn</p>
           </li>
-          <li class="toc-row">
-            <span class="anchor" id="toolbox"></span>
-            <span class="anchor" id="skills"></span>
-            <a class="toc-link" href="work.html#toolbox">Toolbox</a>
-            <span class="toc-yr">7 groups</span>
+          <li class="row is-link">
+            <span class="cert-y">2018</span>
+            <h4 class="cert-n"><a href="experience/infomedia.html#java-courses">Interactive Java course</a></h4>
+            <p class="cert-i">BitDegree</p>
           </li>
-          <li class="toc-row">
-            <a class="toc-link" href="work.html#certifications">Certifications</a>
-            <span class="toc-yr">6 certifications</span>
+          <li class="row is-link">
+            <span class="cert-y">2018 to 2019</span>
+            <h4 class="cert-n"><a href="experience/doku.html#doku-academy">Software Engineer Academy</a></h4>
+            <p class="cert-i">DOKU Academy</p>
           </li>
-        </ul>
+          <li class="row is-link">
+            <span class="cert-y">2019</span>
+            <h4 class="cert-n"><a href="experience/doku.html#doku-academy">MERN Stack Web Developer</a></h4>
+            <p class="cert-i">Purwadhika Startup School</p>
+          </li>
+          <li class="row is-link">
+            <span class="cert-y">2021</span>
+            <h4 class="cert-n"><a href="experience/doku.html#data-engineer-course">Professional Academy: Data Engineer (91 hours)</a></h4>
+            <p class="cert-i">Digital Talent Scholarship, KOMINFO</p>
+          </li>
+          <li class="row is-link">
+            <span class="cert-y">2024</span>
+            <h4 class="cert-n"><a href="experience/bni-sekuritas.html#pm-course">Foundations of Project Management</a></h4>
+            <p class="cert-i">Google, on Coursera</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="toolbox" aria-labelledby="toolbox-title">
+      <span class="anchor" id="skills"></span>
+      <h2 id="toolbox-title">Toolbox</h2>
+      <div class="sec-body">
+        <p class="lead">The tools I reach for, grouped by the job they do.</p>
+        <div class="tools">
+          <section class="tool-group" aria-labelledby="tg-1">
+            <h3 id="tg-1">Building backends</h3>
+            <ul><li>Java</li><li>Go</li><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>SQL</li><li>PHP</li><li>Shell</li><li>Spring Boot</li><li>Node.js / Express</li><li>Laravel</li><li>JBoss</li><li>gRPC</li><li>REST</li><li>microservices</li></ul>
+          </section>
+          <section class="tool-group" aria-labelledby="tg-2">
+            <h3 id="tg-2">Storing data</h3>
+            <ul><li>PostgreSQL</li><li>Oracle</li><li>MySQL</li><li>MongoDB</li><li>Redis</li></ul>
+          </section>
+          <section class="tool-group" aria-labelledby="tg-3">
+            <h3 id="tg-3">Moving events</h3>
+            <ul><li>Kafka</li><li>RabbitMQ</li><li>HornetQ</li><li>Artemis</li></ul>
+          </section>
+          <section class="tool-group" aria-labelledby="tg-4">
+            <h3 id="tg-4">Shipping and running</h3>
+            <ul><li>Docker</li><li>Kubernetes (GKE, Alibaba ACK)</li><li>Jenkins</li><li>Git</li><li>CI/CD</li></ul>
+          </section>
+          <section class="tool-group" aria-labelledby="tg-5">
+            <h3 id="tg-5">Watching systems and code</h3>
+            <ul><li>ELK</li><li>Datadog</li><li>AppDynamics</li><li>SonarQube</li></ul>
+          </section>
+          <section class="tool-group" aria-labelledby="tg-6">
+            <h3 id="tg-6">Leading the work</h3>
+            <ul><li>Agile/Scrum</li><li>solution architecture</li><li>vendor POC evaluation</li><li>stakeholder management</li><li>mentoring</li></ul>
+          </section>
+          <section class="tool-group" aria-labelledby="tg-7">
+            <h3 id="tg-7">Languages I speak</h3>
+            <ul><li>Indonesian (native)</li><li>English (professional working)</li></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="blog" aria-labelledby="blog-title">
+      <h2 id="blog-title">Blog</h2>
+      <div class="sec-body">
+        <article class="post-latest">
+          <p class="row-lab">Latest post</p>
+          <p class="post-date"><time datetime="2026-12-10">10 December 2026</time></p>
+          <h3 class="row-title"><a href="blog/one-thread-per-account.html"><span class="vt" style="view-transition-name: b-one-thread-per-account">One thread per account: why I built Orbit Ledger</span></a></h3>
+          <p class="row-sum">At DOKU, ledger updates kept running into deadlocks. Orbit Ledger is the library I built afterwards to see what happens when no two threads ever touch the same account.</p>
+          <div class="row-links">
+            <a href="blog/one-thread-per-account.html">Read the post</a>
+            <a href="blog/index.html">All posts</a>
+          </div>
+        </article>
       </div>
     </section>
 

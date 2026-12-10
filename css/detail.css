@@ -1,0 +1,62 @@
+/* Detail pages (experience, education) and the blog. Loads after style.css and story.css.
+   Adds the section year line, plain lists inside story text, and the blog post list.
+   No new colour pairs: grey #4D4D4D on white 8.45, ink on white 18.88. */
+
+.sec-yr {
+  color: var(--grey);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sec-yr + h2 { margin-top: var(--s-2); }
+
+.story-main h3 { margin-top: var(--s-6); }
+.story-main h3 + .row-links { margin-top: var(--s-1); }
+
+.story-main ul:not(.row-links):not(.figures) { max-width: 36rem; margin-top: var(--s-4); }
+.story-main ul:not(.row-links):not(.figures) li { position: relative; padding-left: var(--s-5); }
+.story-main ul:not(.row-links):not(.figures) li + li { margin-top: var(--s-2); }
+.story-main ul:not(.row-links):not(.figures) li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  background: var(--ink);
+}
+
+/* Blog list: newest first, hairline between posts */
+.post-list { margin-top: var(--s-6); border-top: 1px solid var(--rule); }
+.post-list li { padding-block: var(--s-5); border-bottom: 1px solid var(--rule-soft); }
+.post-list time {
+  display: block;
+  color: var(--grey);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.post-list h2 {
+  margin-top: var(--s-2);
+  font-size: var(--fs-row);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.post-list h2 a {
+  display: inline-block;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--rule-soft);
+  text-underline-offset: 6px;
+}
+.post-list h2 a:hover { color: var(--red); text-decoration-color: var(--red); }
+.post-list p { max-width: 36rem; margin-top: var(--s-2); color: var(--grey); }
+
+@media print {
+  .post-list li { break-inside: avoid; padding-block: 6pt; }
+  .post-list h2 a { text-decoration: none; min-height: 0; }
+}

@@ -1,5 +1,5 @@
 /* Shared styles: tokens (type scale, spacing, colour), base, topbar, buttons, focus, skip link, footer, shared print.
-   Page files load after this one: cover.css (home), story.css (stories).
+   Page files load after this one: home.css (home), story.css and detail.css (stories, detail pages, blog).
    Type: Inter Tight, weights 400, 500 and 600 only. Nothing renders larger than 48px.
    Fluid sizes interpolate between 360px and 1280px viewports.
 
@@ -135,7 +135,7 @@ code {
   outline-offset: 0;
 }
 
-/* Top bar. Not sticky. Phones: brand and button on one 56px row, the three links on a second 44px row of
+/* Top bar. Not sticky. Phones: brand and button on one 56px row, the four links on a second 44px row of
    equal cells. From 640px: one 64px row, brand left, links centred, button right. */
 .topbar {
   --bar-pad: var(--gutter);
@@ -179,7 +179,7 @@ code {
   margin-inline: calc(var(--bar-pad) * -1);
   border-top: 1px solid var(--rule-soft);
 }
-.sitenav ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sitenav ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .sitenav li + li { border-left: 1px solid var(--rule-soft); }
 .sitenav a {
   display: flex;
@@ -238,6 +238,31 @@ code {
 }
 .row-links a:hover { color: var(--ink); }
 
+/* Shared by the home rows and the detail pages. Row layout itself lives in home.css. */
+.rows { border-top: 0; }
+
+/* Status tag: red outline, 14px bold so red text keeps 4.88:1 on white */
+.tag {
+  display: inline-block;
+  padding: 2px var(--s-2);
+  border: 1px solid var(--red);
+  color: var(--red);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+
+/* Current-role marker: an 8px red square before the years */
+.now {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: var(--s-2);
+  background: var(--red);
+}
+
 /* Footer: contact line, copyright line, document reference */
 .footer {
   padding-block: var(--s-5) var(--s-6);
@@ -291,6 +316,7 @@ code {
   h1 { font-size: 20pt; }
   h2 { font-size: 13pt; }
   .skip, .topbar { display: none !important; }
+  .tag { border-color: #000; }
   .wrap { max-width: none; padding-inline: 0; }
   .footer { border-top: 1px solid #000; padding-block: 8pt 0; }
   .footer a { padding-block: 0; }
