@@ -1,252 +1,167 @@
-/* Story pages (projects/*.html). Loaded after css/style.css (tokens, topbar, buttons, focus ring, code,
-   .row-links, footer). Red only for: project numeral, diagram focus box, current toc marker, body links,
-   pull quote, progress bar. No new colours; pairs already measured: ink on white 18.88, grey on white 8.45,
-   red on white 4.88, white on red 4.88. */
+/* Story pages (projects/*.html), R4.9 / R4.10 scale. Loaded after css/style.css (tokens, topbar, buttons,
+   focus ring, code, .row-links, footer). Red only for: back link hover, current toc marker, body links,
+   pull quote, diagram focus box, progress bar. No new colours; pairs already measured: ink on white 18.88,
+   grey on white 8.45, red on white 4.88, white on red 4.88. */
 
-.story { padding-bottom: 72px; }
+.story { padding-bottom: var(--s-9); }
 
-/* Header. Phones: numeral line, title, dek, meta grid, coordinate, links. */
-.story-head { padding-top: 40px; }
+/* Header. Phones: back link, numeral line, title, dek, meta grid, coordinate, links. */
+.story-head { padding-top: var(--s-6); }
+.story-lead { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-4); margin-bottom: var(--s-4); }
+.story-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--fs-nav);
+  font-weight: 500;
+  text-decoration: none;
+}
+.story-back:hover { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .story-n {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-bottom: 12px;
-  color: var(--red);
-  font-weight: 900;
-  line-height: 0.85;
-  letter-spacing: -0.06em;
+  color: var(--grey);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
-.story-n-big { font-size: 3.5rem; }
-.story-n-of { font-size: 1.125rem; letter-spacing: -0.02em; }
-
-.story-head h1 {
-  font-size: clamp(2.5rem, 11vw, 3.5rem);
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -0.055em;
-  word-spacing: 0.1em;
-}
+.story-head h1 { font-size: var(--fs-h1); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
 .dek {
-  max-width: 34em;
-  margin-top: 20px;
-  font-size: 1.25rem;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
+  max-width: 36rem;
+  margin-top: var(--s-4);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
 }
 
 .story-meta {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 var(--g);
-  margin-top: 32px;
+  margin-top: var(--s-6);
   border-top: 1px solid var(--rule);
 }
-.story-meta > div {
-  padding-block: 12px 14px;
-  border-bottom: 1px solid var(--rule-soft);
-}
+.story-meta > div { padding-block: var(--s-3); border-bottom: 1px solid var(--rule-soft); }
 .story-meta dt {
   color: var(--grey);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
   text-transform: uppercase;
 }
-.story-meta dd {
-  margin-top: 2px;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.35;
-}
+.story-meta dd { margin-top: 2px; font-size: var(--fs-small); font-weight: 500; line-height: 1.5; }
 .meta-stack { grid-column: 1 / -1; }
 
-.coord {
-  margin-top: 20px;
-  line-height: 1.5;
-}
+.coord { margin-top: var(--s-5); line-height: 1.5; }
 .coord span {
   display: block;
   color: var(--grey);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.coord code { font-size: 0.9375rem; font-weight: 600; }
-.story-head .row-links { margin-top: 4px; }
+.coord code { font-size: var(--fs-small); font-weight: 500; }
+.story-head .row-links { margin-top: var(--s-1); }
+.story-note { max-width: 36rem; margin-top: var(--s-5); color: var(--grey); font-size: var(--fs-small); line-height: 1.5; }
 
 /* Table of contents. Phones: a plain list between hairlines. */
-.toc {
-  margin-top: 32px;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-}
+.toc { margin-top: var(--s-6); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .toc a {
   display: flex;
   align-items: center;
   min-height: 44px;
-  font-size: 0.9375rem;
-  font-weight: 600;
+  font-size: var(--fs-nav);
+  font-weight: 500;
   text-decoration: none;
 }
 .toc li + li { border-top: 1px solid var(--rule-soft); }
 .toc a:hover { color: var(--red); }
-.toc a[aria-current="true"] { font-weight: 800; }
+.toc a[aria-current="true"] { font-weight: 600; }
 
 /* Body */
-.story-main { margin-top: 8px; }
-.story section { padding-top: 56px; }
-.story section:first-child { padding-top: 40px; }
+.story-main { margin-top: var(--s-2); }
+.story section { padding-top: var(--s-7); }
+.story section:first-child { padding-top: var(--s-6); }
 .story h2 {
-  display: block;
-  padding-top: 14px;
+  padding-top: var(--s-3);
   border-top: 1px solid var(--rule);
-  margin-bottom: 20px;
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  word-spacing: 0.1em;
+  margin-bottom: var(--s-3);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
-.story-main p {
-  max-width: 68ch;
-  font-size: 1.0625rem;
-  line-height: 1.6;
-}
-.story-main p + p { margin-top: 1em; }
+.story-main p { max-width: 36rem; font-size: var(--fs-body); line-height: var(--lh-body); }
+.story-main p + p { margin-top: var(--s-4); }
 .story-main a,
 .story-close a {
   color: var(--red);
-  font-weight: 700;
+  font-weight: 500;
   text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 .story-main a:hover,
 .story-close a:hover { color: var(--ink); }
 
-/* Pull quote: a repeated sentence in red, lighter than the headings, behind a red vertical rule */
-.pull {
-  margin: 40px 0 40px 4px;
-  padding-left: 20px;
-  border-left: 4px solid var(--red);
-}
+/* Pull quote: a repeated sentence in red behind a red vertical rule */
+.pull { margin: var(--s-7) 0; padding-left: var(--s-5); border-left: 2px solid var(--red); }
 .story-main .pull p {
-  max-width: 22em;
+  max-width: 28rem;
   color: var(--red);
-  font-size: clamp(1.375rem, 5vw, 1.75rem);
+  font-size: var(--fs-lead);
   font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-}
-
-/* Diagram. The default rendering is the finished drawing. */
-.diagram {
-  width: 100%;
-  max-width: 480px;
-  margin: 40px 0 0;
-}
-.diagram svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-.dg-line {
-  fill: var(--white);
-  stroke: var(--ink);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-.dg-arrow { fill: none; }
-.dg-focus { fill: var(--red); stroke: var(--red); }
-.dg-head { fill: var(--ink); stroke: none; }
-.dg-label {
-  fill: var(--ink);
-  font-family: var(--font);
-  font-size: 14px;
-  font-weight: 500;
-}
-.dg-on-red { fill: var(--white); }
-.diagram figcaption {
-  margin-top: 12px;
-  color: var(--grey);
-  font-size: 0.875rem;
-  line-height: 1.45;
-}
-.story-main .diagram-note {
-  margin-top: 4px;
-  color: var(--grey);
-  font-size: 0.8125rem;
-  line-height: 1.45;
-}
-.dg-lane {
-  fill: var(--grey);
-  font-family: var(--font);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-/* Outcome figures: the big numeral motif, two across on phones */
-.figures {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px var(--g);
-  margin: 32px 0 20px;
-}
-.figures li {
-  display: flex;
-  flex-direction: column;
-  padding-top: 12px;
-  border-top: 1px solid var(--rule);
-}
-.fig-n {
-  font-size: clamp(2.25rem, 9.5vw, 3.25rem);
-  font-weight: 900;
-  line-height: 0.9;
-  letter-spacing: -0.06em;
-  word-spacing: 0.12em;
-  font-variant-numeric: tabular-nums;
-}
-.fig-l {
-  margin-top: 14px;
-  font-size: 0.875rem;
-  line-height: 1.35;
-}
-.story-main .fig-context {
-  margin-bottom: 28px;
-  padding-left: 14px;
-  border-left: 1px solid var(--rule);
-  color: var(--grey);
-  font-size: 0.9375rem;
   line-height: 1.5;
 }
 
-/* Confidentiality line under the meta (employer pages) */
-.story-note {
-  max-width: 40em;
-  margin-top: 20px;
+/* Diagram. The default rendering is the finished drawing. */
+.diagram { width: 100%; max-width: 480px; margin: var(--s-7) 0 0; }
+.diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dg-line { fill: var(--white); stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.dg-arrow { fill: none; }
+.dg-focus { fill: var(--red); stroke: var(--red); }
+.dg-head { fill: var(--ink); stroke: none; }
+.dg-label { fill: var(--ink); font-family: var(--font); font-size: 14px; font-weight: 500; }
+.dg-on-red { fill: var(--white); }
+.diagram figcaption { margin-top: var(--s-3); color: var(--grey); font-size: var(--fs-small); line-height: 1.5; }
+.story-main .diagram-note { margin-top: var(--s-1); color: var(--grey); font-size: var(--fs-small); line-height: 1.5; }
+.dg-lane { fill: var(--grey); font-family: var(--font); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Outcome figures, two across on phones */
+.figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--g); margin: var(--s-6) 0 var(--s-5); }
+.figures li { display: flex; flex-direction: column; padding-top: var(--s-3); border-top: 1px solid var(--rule); }
+.fig-n {
+  font-size: var(--fs-display);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.fig-l { margin-top: var(--s-3); font-size: var(--fs-small); line-height: 1.5; }
+.story-main .fig-context {
+  margin-bottom: var(--s-6);
+  padding-left: var(--s-4);
+  border-left: 1px solid var(--rule);
   color: var(--grey);
-  font-size: 0.875rem;
+  font-size: var(--fs-small);
   line-height: 1.5;
 }
 
 /* Pager and closing line */
-.pager { margin-top: 72px; }
+.pager { margin-top: var(--s-9); }
 .pager-dir {
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: var(--s-1);
   color: var(--grey);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
   text-transform: uppercase;
 }
-.pager .pager-prev, .pager .pager-next { flex-direction: column; align-items: flex-start; justify-content: center; padding-block: 10px; }
+.pager .pager-prev, .pager .pager-next { flex-direction: column; align-items: flex-start; justify-content: center; padding-block: var(--s-4); }
 .pager .pager-next { margin-top: -1px; }
 .pager a {
   display: flex;
@@ -254,102 +169,52 @@
   min-height: 64px;
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-size: var(--fs-row);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   text-decoration: none;
   transition: color 0.12s ease-out;
 }
 .pager a:hover { color: var(--red); }
-.story-close {
-  max-width: 34em;
-  margin-top: 32px;
-  font-size: 1.0625rem;
-  line-height: 1.5;
-}
+.story-close { max-width: 36rem; margin-top: var(--s-6); font-size: var(--fs-body); line-height: var(--lh-body); }
 
 /* Reading progress (stories only). Hidden unless scroll timelines exist and motion is allowed. */
 .progress { display: none; }
 
-/* Tablet */
 @media (min-width: 640px) {
   .story-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .meta-stack { grid-column: span 3; }
   .figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* Desktop: the 12 column grid */
+/* Desktop: the 12 column grid. Back link and numeral cols 1-3; h1 and dek 4-10; meta, figures 4-12. */
 @media (min-width: 960px) {
-  .story { padding-bottom: 112px; }
-  .story-head {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--g);
-    padding-top: 72px;
-  }
+  .story { padding-bottom: var(--s-10); }
+  .story-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); padding-top: var(--s-8); }
   .story-head > * { grid-column: 4 / -1; }
-  .story-head > .story-n {
-    grid-column: 1 / span 3;
-    grid-row: 1 / span 2;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    margin: 0;
-    padding-top: 0.4rem;
-  }
-  .story-n-big { font-size: clamp(5rem, 9vw, 8rem); }
-  .story-n-of { font-size: 1.25rem; }
-  .story-head h1 { font-size: clamp(3.5rem, 7vw, 6.5rem); }
-  .dek { margin-top: 28px; font-size: 1.5rem; }
-
-  .story-meta {
-    grid-template-columns: 1fr 1.5fr 0.8fr 2.3fr 1fr;
-    margin-top: 48px;
-  }
-  .story-meta > div { padding-right: 16px; }
+  .story-head > .story-lead { grid-column: 1 / span 3; grid-row: 1 / span 2; flex-direction: column; align-items: flex-start; gap: 0; margin: 0; }
+  .story-head h1, .dek { grid-column: 4 / span 7; }
+  .dek { margin-top: var(--s-4); }
+  .story-meta { grid-template-columns: 1fr 1.5fr 0.8fr 2.3fr 1fr; margin-top: var(--s-7); }
+  .story-meta > div { padding-right: var(--s-4); }
   .meta-stack { grid-column: auto; }
-  .story-meta > div { order: 0; }
-  .coord { margin-top: 28px; }
+  .coord { margin-top: var(--s-5); }
 
-  .story-body {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--g);
-    margin-top: 56px;
-    align-items: start;
-  }
-  .toc {
-    position: sticky;
-    top: 88px;
-    grid-column: 1 / span 3;
-    margin-top: 0;
-    border-bottom: 0;
-  }
-  .toc a { position: relative; padding-left: 16px; }
-  .toc a[aria-current="true"]::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 50%;
-    width: 8px;
-    height: 8px;
-    margin-top: -4px;
-    background: var(--red);
-  }
+  .story-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); margin-top: var(--s-8); align-items: start; }
+  .toc { position: sticky; top: var(--s-6); grid-column: 1 / span 3; margin-top: 0; border-bottom: 0; }
+  .toc a { position: relative; padding-left: var(--s-4); }
+  .toc a[aria-current="true"]::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; background: var(--red); }
   .story-main { grid-column: 4 / -1; margin-top: 0; }
   .story section:first-child { padding-top: 0; }
-  .story section { padding-top: 80px; }
-  .story-main p { font-size: 1.125rem; }
-  .story-main .pull p { font-size: 1.875rem; max-width: 24em; }
-  .pull { margin: 56px 0 56px 32px; }
+  .story section { padding-top: var(--s-9); }
   .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .figures-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .fig-n { font-size: clamp(2.5rem, 4vw, 3.5rem); }
 
-  .pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--g); margin-top: 112px; }
+  .pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--g); margin-top: var(--s-9); }
   .pager .pager-next { grid-column: 2; align-items: flex-end; margin-top: 0; text-align: right; }
   .pager .pager-all { grid-column: 1 / -1; margin-top: -1px; }
-  .story-close { margin-left: 0; font-size: 1.125rem; }
+  .pager a { padding-block: var(--s-5); }
 }
 
 /* Scroll-drawn diagram: lines draw in as the figure enters the viewport. Only with view timelines and
@@ -360,24 +225,9 @@
     @keyframes dg-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
     @keyframes dg-fade { from { opacity: 0; } to { opacity: 1; } }
     @keyframes dg-fill { from { fill-opacity: 0; } to { fill-opacity: 1; } }
-    .dg-line {
-      vector-effect: none;
-      stroke-dasharray: 1;
-      animation: dg-draw linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 45%;
-    }
-    .dg-label,
-    .dg-head {
-      animation: dg-fade linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 45%;
-    }
-    .dg-focus {
-      animation: dg-draw linear both, dg-fill linear both;
-      animation-timeline: view(), view();
-      animation-range: entry 10% cover 45%, cover 25% cover 50%;
-    }
+    .dg-line { vector-effect: none; stroke-dasharray: 1; animation: dg-draw linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+    .dg-label, .dg-head { animation: dg-fade linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+    .dg-focus { animation: dg-draw linear both, dg-fill linear both; animation-timeline: view(), view(); animation-range: entry 10% cover 45%, cover 25% cover 50%; }
   }
 }
 
@@ -401,14 +251,14 @@
   }
 }
 
-/* Print: diagram fully drawn, no chrome, external links print their URL */
+/* Print: diagram fully drawn, no chrome. h1 20pt, h2 13pt, body 10.5pt, labels 8.5pt. */
 @media print {
-  .progress, .toc, .pager { display: none !important; }
+  .progress, .toc, .pager, .story-back { display: none !important; }
   .story { padding-bottom: 0; }
   .story-head { display: block; padding-top: 0; }
-  .story-n { display: block; margin-bottom: 4pt; font-size: 10pt; }
-  .story-n-big, .story-n-of { font-size: 10pt; }
-  .story-head h1 { font-size: 30pt; }
+  .story-lead { display: block; margin: 0 0 4pt; }
+  .story-n { font-size: 8.5pt; }
+  .story-head h1 { font-size: 20pt; }
   .dek { margin-top: 8pt; font-size: 12pt; }
   .story-meta { display: block; margin-top: 10pt; }
   .story-meta > div { display: block; padding: 2pt 0; border: 0; }
@@ -416,7 +266,7 @@
   .story-meta dt::after { content: ": "; }
   .story-body { display: block; margin-top: 8pt; }
   .story section, .story section:first-child { padding-top: 12pt; }
-  .story h2 { margin-bottom: 6pt; padding-top: 6pt; font-size: 16pt; break-after: avoid; }
+  .story h2 { margin-bottom: 6pt; padding-top: 6pt; font-size: 13pt; break-after: avoid; }
   .story-main p, .story-close { font-size: 10.5pt; line-height: 1.4; max-width: none; }
   .pull { display: none; }
   .story-note, .story-main .diagram-note { font-size: 9pt; }
@@ -429,6 +279,6 @@
   .fig-n { font-size: 20pt; }
   .fig-l { font-size: 9pt; }
   .row-links { margin-top: 4pt; }
-  .coord span { display: inline; }
+  .coord span { display: inline; font-size: 8.5pt; }
   .story-main a, .story-close a { text-decoration: none; font-weight: 400; }
 }

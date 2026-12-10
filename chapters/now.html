@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>if('IntersectionObserver' in window)document.documentElement.classList.add('js')</script>
+  <title>Chapter 05: Now | Fauzan Hilmy Abyan</title>
+  <meta name="description" content="An open-source ledger library, and back to school for a master's degree.">
+  <link rel="canonical" href="https://fauzanhlmy.github.io/resume/chapters/now.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Chapter 05: Now | Fauzan Hilmy Abyan">
+  <meta property="og:description" content="An open-source ledger library, and back to school for a master's degree.">
+  <meta property="og:url" content="https://fauzanhlmy.github.io/resume/chapters/now.html">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/chapter.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Fauzan Hilmy Abyan, cover">
+      <img src="../favicon.svg" width="32" height="32" alt="">
+      <span class="brand-name">Fauzan Hilmy Abyan</span>
+    </a>
+
+    <nav class="sitenav" aria-label="Site">
+      <ul>
+        <li><a href="../index.html#contents">Contents</a></li>
+        <li><a href="../work.html">Work</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn-dl" href="../assets/Fauzan_Hilmy_Abyan_CV_2026_BE.pdf" download>
+      Download CV
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 2v10M5.5 8 10 12.5 14.5 8M3 17h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+    </a>
+  </header>
+
+  <div class="ch-bar" aria-hidden="true">
+    <span class="cb-title">05 / 05 Now</span>
+    <span class="cb-now"><span class="cb-year">2026</span><span class="cb-count"></span></span>
+  </div>
+
+  <main id="main">
+    <article class="chapter-page wrap">
+      <header class="ch-head">
+        <h1><span class="ch-n">Chapter 05</span> <span class="vt" style="view-transition-name: c-now">Now</span></h1>
+        <p class="ch-years">2026</p>
+        <p class="ch-dek">An open-source ledger library, and back to school for a master's degree.</p>
+        <nav class="ch-ticks" aria-label="Chapters">
+          <ol>
+            <li><a href="university.html"><span aria-hidden="true">01</span><span class="sr">Chapter 01: Student years</span></a></li>
+            <li><a href="infomedia.html"><span aria-hidden="true">02</span><span class="sr">Chapter 02: First job</span></a></li>
+            <li><a href="doku.html"><span aria-hidden="true">03</span><span class="sr">Chapter 03: Payments at DOKU</span></a></li>
+            <li><a href="bni-sekuritas.html"><span aria-hidden="true">04</span><span class="sr">Chapter 04: Securities trading at BNI Sekuritas</span></a></li>
+            <li><a href="now.html" aria-current="page"><span aria-hidden="true">05</span><span class="sr">Chapter 05: Now</span></a></li>
+          </ol>
+        </nav>
+      </header>
+
+      <div class="ch-body">
+        <div class="ch-aside">
+          <nav class="scene-index" aria-label="Scenes in this chapter">
+            <ol>
+              <li><a href="#orbit-ledger"><span class="si-y">2026</span>Orbit Ledger</a></li>
+              <li><a href="#binus"><span class="si-y">2026</span>BINUS</a></li>
+            </ol>
+          </nav>
+          <div class="panel" aria-hidden="true">
+            <p class="panel-year"><span class="y1">2026</span></p>
+            <div class="panel-visual"></div>
+          </div>
+        </div>
+
+        <div class="scenes">
+          <section class="scene" id="orbit-ledger" data-year="2026" aria-labelledby="orbit-ledger-title">
+            <p class="scene-yr"><span class="y1">2026</span></p>
+            <h2 id="orbit-ledger-title">Orbit Ledger</h2>
+            <div class="scene-visual" aria-hidden="true">
+              <svg class="v-svg" viewBox="0 0 320 170" focusable="false">
+                <rect class="dg-box" x="0.5" y="0.5" width="319" height="40"/>
+                <text class="dg-label" x="160" y="26">Credits and debits</text>
+                <path class="dg-line" d="M160 41V56"/>
+                <path class="dg-arrow" d="M154 55H166L160 63Z"/>
+                <rect class="dg-box dg-focus" x="0.5" y="64.5" width="319" height="40"/>
+                <text class="dg-label dg-label-on" x="160" y="90">Balances in memory</text>
+                <path class="dg-line" d="M160 105V120"/>
+                <path class="dg-arrow" d="M154 119H166L160 127Z"/>
+                <rect class="dg-box" x="0.5" y="128.5" width="319" height="40"/>
+                <text class="dg-label" x="160" y="154">Batched deltas, for you to save</text>
+              </svg>
+            </div>
+            <div class="scene-body">
+              <p>A Java library that keeps account balances in memory, applies credits and debits in strict order per account, and hands back batched deltas for you to save.</p>
+              <p>I ran into this at DOKU. Ledger updates between our Java applications and the database kept hitting race conditions and deadlocks, and they were painful to deal with. Later I found the LMAX Disruptor and built Orbit Ledger on it, as a way around that class of problem.</p>
+              <p class="stack"><span>Project</span> Personal, open source</p>
+              <div class="scene-stories">
+                <h3>Project stories</h3>
+                <ul>
+                  <li data-story="orbit-ledger"><a href="../projects/orbit-ledger.html"><span class="vt" style="view-transition-name: p-orbit-ledger">Orbit Ledger</span></a></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="scene" id="binus" data-year="2026" aria-labelledby="binus-title">
+            <p class="scene-yr"><span class="now" aria-hidden="true"></span><span class="y1">2026</span> <span class="y2">In progress</span></p>
+            <h2 id="binus-title">BINUS University</h2>
+            <div class="scene-visual" aria-hidden="true"></div>
+            <div class="scene-body">
+              <p>Master of Information Systems Management. Started August 2026, in progress. I want to deepen my knowledge of the IT and information systems field, especially how IT is managed at the strategic level.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <nav class="ch-pager" aria-label="Previous and next chapter">
+        <a class="pg-prev" href="bni-sekuritas.html" rel="prev"><span class="pg-dir">Previous chapter</span><span class="pg-title">04 Securities trading at BNI Sekuritas</span></a>
+        <a class="pg-next" href="../work.html" rel="next"><span class="pg-dir">Next</span><span class="pg-title">Work index</span></a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <p class="wrap"><a href="mailto:fauzanhlmy@gmail.com">fauzanhlmy@gmail.com</a> <span aria-hidden="true">&middot;</span> <a href="https://www.linkedin.com/in/fauzan-hilmy" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a></p>
+    <p class="wrap">&copy; 2026 Fauzan Hilmy Abyan <span aria-hidden="true">&middot;</span> Built by hand, hosted on GitHub Pages</p>
+    <p class="wrap docref">FHA/CV <span aria-hidden="true">&middot;</span> REV.2026 <span aria-hidden="true">&middot;</span> JKT -6.2088 106.8456</p>
+  </footer>
+
+  <script src="../js/chapter.js" defer></script>
+</body>
+</html>

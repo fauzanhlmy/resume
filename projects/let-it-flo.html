@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Let it FLO | Fauzan Hilmy Abyan</title>
+  <meta name="description" content="Migration planning for a toll payment and mobility platform: moving each toll gate to a new system with as few failures as possible.">
+  <link rel="canonical" href="https://fauzanhlmy.github.io/resume/projects/let-it-flo.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Let it FLO | Fauzan Hilmy Abyan">
+  <meta property="og:description" content="Migration planning for a toll payment and mobility platform: moving each toll gate to a new system with as few failures as possible.">
+  <meta property="og:url" content="https://fauzanhlmy.github.io/resume/projects/let-it-flo.html">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/story.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Fauzan Hilmy Abyan, cover">
+      <img src="../favicon.svg" width="32" height="32" alt="">
+      <span class="brand-name">Fauzan Hilmy Abyan</span>
+    </a>
+
+    <nav class="sitenav" aria-label="Site">
+      <ul>
+        <li><a href="../index.html#contents">Contents</a></li>
+        <li><a href="../work.html" aria-current="page">Work</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn-dl" href="../assets/Fauzan_Hilmy_Abyan_CV_2026_BE.pdf" download>
+      Download CV
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 2v10M5.5 8 10 12.5 14.5 8M3 17h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+    </a>
+  </header>
+
+  <div class="progress" aria-hidden="true"></div>
+
+  <main id="main">
+    <article class="story wrap">
+      <header class="story-head">
+        <div class="story-lead">
+          <a class="story-back" href="../chapters/bni-sekuritas.html#side-projects">From chapter 04: Securities trading at BNI Sekuritas</a>
+          <p class="story-n" aria-hidden="true">03 / 11</p>
+        </div>
+        <span class="sr">Project 3 of 11</span>
+        <h1><span class="vt" style="view-transition-name: p-let-it-flo">Let it FLO</span></h1>
+        <p class="dek">Migration planning for a toll payment and mobility platform: moving each toll gate to a new system with as few failures as possible.</p>
+
+        <dl class="story-meta">
+          <div><dt>Role</dt><dd>Consulting Solution Architect</dd></div>
+          <div><dt>Organisation</dt><dd>PT Jasa Marga</dd></div>
+          <div><dt>Years</dt><dd>2024</dd></div>
+          <div class="meta-stack"><dt>Stack</dt><dd>Kafka</dd></div>
+          <div><dt>Reading time</dt><dd>2 min</dd></div>
+        </dl>
+
+        <p class="story-note">I keep client work general: no internal system names, vendors or designs.</p>
+      </header>
+
+      <div class="story-body">
+        <nav class="toc" aria-label="On this page">
+          <ol>
+            <li><a href="#problem">The problem</a></li>
+            <li><a href="#role">My role</a></li>
+            <li><a href="#approach">The approach</a></li>
+            <li><a href="#hard-part">The hard part</a></li>
+            <li><a href="#outcome">Outcome</a></li>
+            <li><a href="#lessons">Lessons</a></li>
+          </ol>
+        </nav>
+
+        <div class="story-main">
+          <section id="problem" aria-labelledby="problem-title">
+            <h2 id="problem-title">The problem</h2>
+            <p>Jasa Marga wanted one platform for toll payment and mobility: more than one way to pay, and vehicle tracking across the national toll network.</p>
+            <p>The work I was brought in for was the move from the old system to the new one, including a migration to a newer version of Kafka. It had to happen toll gate by toll gate, with as few failures as possible.</p>
+          </section>
+
+          <section id="role" aria-labelledby="role-title">
+            <h2 id="role-title">My role</h2>
+            <p>I worked on Let it FLO in 2024 as a consulting solution architect, as a side project alongside my main job. The engagement lasted three months, and my part was to assess the migration and plan it.</p>
+          </section>
+
+          <section id="approach" aria-labelledby="approach-title">
+            <h2 id="approach-title">The approach</h2>
+            <p>I planned the migration separately for each toll gate. To keep failures low, the rollout worked like a canary release: I classified the gates by traffic, so the migration would start at the quietest gates and reach the busiest ones last.</p>
+            <p>For each gate, the plan set the migration window and how many operators it needed, along with a rollback plan if the migration failed. It also covered how the new system would stay in sync with the old data.</p>
+          </section>
+
+          <section id="hard-part" aria-labelledby="hard-part-title">
+            <h2 id="hard-part-title">The hard part</h2>
+            <p>The hardest part was the risk mitigation plan: the fallback for each gate if its migration went wrong.</p>
+          </section>
+
+          <section id="outcome" aria-labelledby="outcome-title">
+            <h2 id="outcome-title">Outcome</h2>
+            <p>I delivered the assessment and the plans that came out of it: the gate-by-gate rollout order, the migration windows and staffing, the fallback plan, and the approach for syncing the old data.</p>
+          </section>
+
+          <section id="lessons" aria-labelledby="lessons-title">
+            <h2 id="lessons-title">Lessons</h2>
+            <p>I learned how to plan a migration while working at DOKU, and I applied the same approach here. It worked well, with adjustments to fit each case.</p>
+          </section>
+        </div>
+      </div>
+
+      <nav class="pager" aria-label="More projects">
+        <a class="pager-prev" href="securities-oms.html" rel="prev"><span class="pager-dir">Previous</span>02 Securities OMS &amp; Market Info System</a>
+        <a class="pager-all" href="../work.html#projects">All work</a>
+      </nav>
+
+      <p class="story-close">Questions about this project? Email me at <a href="mailto:fauzanhlmy@gmail.com">fauzanhlmy@gmail.com</a>.</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <p class="wrap"><a href="mailto:fauzanhlmy@gmail.com">fauzanhlmy@gmail.com</a> <span aria-hidden="true">&middot;</span> <a href="https://www.linkedin.com/in/fauzan-hilmy" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a></p>
+    <p class="wrap">&copy; 2026 Fauzan Hilmy Abyan <span aria-hidden="true">&middot;</span> Built by hand, hosted on GitHub Pages</p>
+    <p class="wrap docref">FHA/CV <span aria-hidden="true">&middot;</span> REV.2026 <span aria-hidden="true">&middot;</span> JKT -6.2088 106.8456</p>
+  </footer>
+
+  <script src="../js/story.js" defer></script>
+</body>
+</html>
